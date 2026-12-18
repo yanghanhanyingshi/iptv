@@ -19,7 +19,10 @@ SOURCES = [
     "http://wangziduoqing.com/yuan/zb.txt",
     "https://gh-proxy.org/https://github.com/yanghanhanyingshi/JYYS/blob/main/live_sources.m3u",
     "https://raw.githubusercontent.com/wymstar/ttv/refs/heads/main/live.txt",
-    "https://g.blfrp.cn/https://raw.githubusercontent.com/cyh92/live/refs/heads/main/source/migu.m3u"
+    "https://g.blfrp.cn/https://raw.githubusercontent.com/cyh92/live/refs/heads/main/source/migu.m3u",
+    "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/index.m3u",
+    "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
+    "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.txt"
 ]
 
 # CCTV完整别名映射
