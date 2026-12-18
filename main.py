@@ -19,7 +19,6 @@ SOURCES = [
     "http://wangziduoqing.com/yuan/zb.txt",
     "https://gh-proxy.org/https://github.com/yanghanhanyingshi/JYYS/blob/main/live_sources.m3u",
     "https://raw.githubusercontent.com/wymstar/ttv/refs/heads/main/live.txt",
-    "http://210.245.166.84:1299/live/live.txt",
     "https://g.blfrp.cn/https://raw.githubusercontent.com/cyh92/live/refs/heads/main/source/migu.m3u"
 ]
 
