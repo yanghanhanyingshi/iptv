@@ -25,6 +25,18 @@ SOURCES = [
     "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.txt"
 ]
 
+def load_url_list(path, fallback):
+    try:
+        urls=[l.strip() for l in open(path,encoding="utf-8") if l.strip() and not l.strip().startswith("#")]
+        return urls or list(fallback)
+    except OSError:
+        return list(fallback)
+
+def save_url_list(path, urls):
+    with open(path,"w",encoding="utf-8") as f:
+        f.write("\n".join(urls)+"\n")
+
+
 # CCTV完整别名映射
 CCTV_NAME_FULL = {
     "CCTV1": "CCTV1综合",
@@ -429,20 +441,47 @@ def main():
 
     time_url = "https://p.666888666.kdns.fr/视频/1/20260415.mp4"
 
+    active_sources = load_url_list("sources.txt", SOURCES)
+    candidates = load_url_list("candidates.txt", [])
     all_raw = []
     source_stats = []
-    for src in SOURCES:
+    failed_sources = []
+    for src in active_sources:
         print(f"正在抓取源: {src}")
         txt = fetch_text(src)
-        if not txt:
+        chs = parse_channels_v4(txt) if txt else []
+        if not chs:
+            print("  [失效] 抓取失败或解析为0")
             source_stats.append({"url": src, "ok": False, "parsed": 0})
+            failed_sources.append(src)
             continue
-
-        # 使用V4万能解析器（内部已集成V5广告拦截）
-        chs = parse_channels_v4(txt)
         print(f"  解析到 {len(chs)} 个频道")
         source_stats.append({"url": src, "ok": True, "parsed": len(chs)})
         all_raw.extend(chs)
+
+    # 后台自动维护：失效源从候选池抓活的顶上，写回 sources.txt/candidates.txt
+    replaced = []
+    for dead in failed_sources:
+        for cand in list(candidates):
+            if cand in active_sources:
+                candidates.remove(cand)
+                continue
+            print(f"[自动替换] {dead} 失效，试候选源: {cand}")
+            txt = fetch_text(cand)
+            chs = parse_channels_v4(txt) if txt else []
+            if len(chs) >= 10:
+                active_sources[active_sources.index(dead)] = cand
+                candidates.remove(cand)
+                all_raw.extend(chs)
+                source_stats.append({"url": cand, "ok": True, "parsed": len(chs), "replaced": dead})
+                replaced.append({"dead": dead, "added": cand, "parsed": len(chs)})
+                print(f"[自动替换] 成功：{cand} 解析 {len(chs)} 条")
+                break
+            else:
+                print(f"[自动替换] 候选源不可用（解析 {len(chs)} 条），试下一个")
+    if replaced:
+        save_url_list("sources.txt", active_sources)
+        save_url_list("candidates.txt", candidates)
 
     print(f"\n总共解析到 {len(all_raw)} 个频道条目（已过滤广告）")
     print("=" * 60)
@@ -570,6 +609,7 @@ def main():
         "sources_ok": sources_ok,
         "sources_total": len(source_stats),
         "sources": source_stats,
+        "replaced": replaced,
         "tested": tested_total,
         "alive": total_valid,
         "alive_rate": round(total_valid / tested_total, 4) if tested_total else 0,
