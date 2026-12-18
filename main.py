@@ -1,6 +1,8 @@
 import requests
 import re
 import time
+import json
+import sys
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
 
@@ -426,15 +428,18 @@ def main():
     time_url = "https://p.666888666.kdns.fr/视频/1/20260415.mp4"
 
     all_raw = []
+    source_stats = []
     for src in SOURCES:
         print(f"正在抓取源: {src}")
         txt = fetch_text(src)
         if not txt:
+            source_stats.append({"url": src, "ok": False, "parsed": 0})
             continue
-        
+
         # 使用V4万能解析器（内部已集成V5广告拦截）
         chs = parse_channels_v4(txt)
         print(f"  解析到 {len(chs)} 个频道")
+        source_stats.append({"url": src, "ok": True, "parsed": len(chs)})
         all_raw.extend(chs)
 
     print(f"\n总共解析到 {len(all_raw)} 个频道条目（已过滤广告）")
@@ -467,6 +472,7 @@ def main():
     valid_map = {}
     hk_valid_map = {}
     kid_valid_map = {}
+    tested_total = 0
 
     # 过滤央视卫视
     for chn, uris in channel_map.items():
@@ -474,6 +480,7 @@ def main():
             valid_map[chn] = []
             continue
         unique_uris = list(dict.fromkeys(uris))
+        tested_total += len(unique_uris)
         ok_uris = batch_filter_urls(unique_uris, f"CCTV-{chn}")
         valid_map[chn] = ok_uris
 
@@ -483,6 +490,7 @@ def main():
             hk_valid_map[chn] = []
             continue
         unique_uris = list(dict.fromkeys(uris))
+        tested_total += len(unique_uris)
         ok_uris = batch_filter_urls(unique_uris, f"HK-{chn}")
         hk_valid_map[chn] = ok_uris
 
@@ -492,6 +500,7 @@ def main():
             kid_valid_map[chn] = []
             continue
         unique_uris = list(dict.fromkeys(uris))
+        tested_total += len(unique_uris)
         ok_uris = batch_filter_urls(unique_uris, f"KID-{chn}")
         kid_valid_map[chn] = ok_uris
 
@@ -541,6 +550,33 @@ def main():
     out_lines.append(f"{CURRENT_BJ_TIME},{time_url}")
     raw_all_lines.append("灵鹿整合,#genre#")
     raw_all_lines.append(f"{CURRENT_BJ_TIME},{time_url}")
+
+    group_counts = {
+        "央视卫视": sum(len(v) for v in valid_map.values()),
+        "香港频道": sum(len(v) for v in hk_valid_map.values()),
+        "少儿动画": sum(len(v) for v in kid_valid_map.values()),
+    }
+    total_valid = sum(group_counts.values())
+    sources_ok = sum(1 for x in source_stats if x["ok"])
+    # 防劣化门槛：总数跌破 500、任一分组归零、或源全挂，判定本轮劣化
+    degraded = total_valid < 500 or any(v == 0 for v in group_counts.values()) or sources_ok == 0
+    status = {
+        "ok": not degraded,
+        "updated_at": datetime.now(BEIJING_TZ).isoformat(timespec="seconds"),
+        "total_channels": total_valid,
+        "groups": group_counts,
+        "sources_ok": sources_ok,
+        "sources_total": len(source_stats),
+        "sources": source_stats,
+        "tested": tested_total,
+        "alive": total_valid,
+        "alive_rate": round(total_valid / tested_total, 4) if tested_total else 0,
+    }
+    with open("status.json", "w", encoding="utf-8") as f:
+        json.dump(status, f, ensure_ascii=False, indent=2)
+    if degraded:
+        print(f"[防劣化] 本轮结果劣化（总有效 {total_valid}，分组 {group_counts}，源成功 {sources_ok}/{len(source_stats)}），不覆盖旧清单，退出码 1")
+        sys.exit(1)
 
     save_file(out_lines, "live.txt")
     save_file(raw_all_lines, "result.txt")

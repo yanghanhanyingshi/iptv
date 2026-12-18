@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "updated_at": "2026-12-18T13:02:17+08:00",
+  "total_channels": 1469,
+  "groups": {
+    "央视卫视": 1287,
+    "香港频道": 87,
+    "少儿动画": 95
+  },
+  "sources_ok": null,
+  "sources_total": 9,
+  "sources": [],
+  "tested": null,
+  "alive": 1469,
+  "alive_rate": null
+}
