@@ -32,13 +32,29 @@ jobs:
         run: python main.py
 
       - name: 提交更新文件回仓库
+        if: always()
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           # 先拉取远程最新代码，解决冲突（用rebase避免合并提交）
           git pull --rebase origin main || true
-          git add live.txt result.txt live.m3u
+          git add live.txt result.txt live.m3u status.json
           git commit -m "自动更新直播源 定时6h任务" || echo "无变更无需提交"
           # 强制推送，彻底解决 rejected 问题，保证更新100%生效
           git push -f origin main
 
+
+      - name: 失败通知 Telegram
+        if: failure()
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: |
+          if [ -z "$TG_BOT_TOKEN" ] || [ -z "$TG_CHAT_ID" ]; then
+            echo "未配置 TG_BOT_TOKEN/TG_CHAT_ID 密钥，跳过通知"
+            exit 0
+          fi
+          curl -s -X POST "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" \
+            -d chat_id="${TG_CHAT_ID}" \
+            --data-urlencode "text=⚠️ IPTV直播源更新失败（采集劣化或脚本出错），旧清单未被覆盖。查看：https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" > /dev/null
+          echo "已发送失败通知"
