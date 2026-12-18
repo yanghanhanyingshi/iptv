@@ -1,9 +1,9 @@
 {
   "ok": true,
-  "updated_at": "2026-12-18T16:05:02+08:00",
-  "total_channels": 1698,
+  "updated_at": "2026-12-18T16:19:38+08:00",
+  "total_channels": 1706,
   "groups": {
-    "央视卫视": 1492,
+    "央视卫视": 1500,
     "香港频道": 100,
     "少儿动画": 106
   },
@@ -28,7 +28,7 @@
     {
       "url": "https://iptv.445569.xyz/live.m3u",
       "ok": true,
-      "parsed": 2402
+      "parsed": 2376
     },
     {
       "url": "http://wangziduoqing.com/yuan/zb.txt",
@@ -66,7 +66,8 @@
       "parsed": 351
     }
   ],
+  "replaced": [],
   "tested": 2633,
-  "alive": 1698,
-  "alive_rate": 0.6449
+  "alive": 1706,
+  "alive_rate": 0.6479
 }
