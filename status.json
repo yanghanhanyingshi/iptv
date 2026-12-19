@@ -1,14 +1,14 @@
 {
   "ok": true,
-  "updated_at": "2026-12-19T05:55:54+08:00",
-  "total_channels": 1716,
+  "updated_at": "2026-12-19T12:55:11+08:00",
+  "total_channels": 1090,
   "groups": {
-    "央视卫视": 1510,
-    "香港频道": 101,
-    "少儿动画": 105
+    "央视卫视": 946,
+    "香港频道": 77,
+    "少儿动画": 67
   },
   "sources_ok": 11,
-  "sources_total": 11,
+  "sources_total": 12,
   "sources": [
     {
       "url": "https://66-b41.pages.dev/live.m3u",
@@ -17,8 +17,8 @@
     },
     {
       "url": "https://wget.la/https://github.com/yanghanhanyingshi/JYYS/blob/main/live.txt",
-      "ok": true,
-      "parsed": 662
+      "ok": false,
+      "parsed": 0
     },
     {
       "url": "https://raw.githubusercontent.com/fafa002/yf2025/refs/heads/main/yiyifafa.txt",
@@ -28,7 +28,7 @@
     {
       "url": "https://iptv.445569.xyz/live.m3u",
       "ok": true,
-      "parsed": 1943
+      "parsed": 2336
     },
     {
       "url": "http://wangziduoqing.com/yuan/zb.txt",
@@ -38,7 +38,7 @@
     {
       "url": "https://gh-proxy.org/https://github.com/yanghanhanyingshi/JYYS/blob/main/live_sources.m3u",
       "ok": true,
-      "parsed": 432
+      "parsed": 409
     },
     {
       "url": "https://raw.githubusercontent.com/wymstar/ttv/refs/heads/main/live.txt",
@@ -63,11 +63,23 @@
     {
       "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.txt",
       "ok": true,
-      "parsed": 322
+      "parsed": 339
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u",
+      "ok": true,
+      "parsed": 464,
+      "replaced": "https://wget.la/https://github.com/yanghanhanyingshi/JYYS/blob/main/live.txt"
     }
   ],
-  "replaced": [],
-  "tested": 2623,
-  "alive": 1716,
-  "alive_rate": 0.6542
+  "replaced": [
+    {
+      "dead": "https://wget.la/https://github.com/yanghanhanyingshi/JYYS/blob/main/live.txt",
+      "added": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u",
+      "parsed": 464
+    }
+  ],
+  "tested": 2031,
+  "alive": 1090,
+  "alive_rate": 0.5367
 }

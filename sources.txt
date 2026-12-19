@@ -1,5 +1,5 @@
 https://66-b41.pages.dev/live.m3u
-https://wget.la/https://github.com/yanghanhanyingshi/JYYS/blob/main/live.txt
+https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u
 https://raw.githubusercontent.com/fafa002/yf2025/refs/heads/main/yiyifafa.txt
 https://iptv.445569.xyz/live.m3u
 http://wangziduoqing.com/yuan/zb.txt
