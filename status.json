@@ -1,11 +1,11 @@
 {
   "ok": true,
-  "updated_at": "2026-12-23T21:37:59+08:00",
-  "total_channels": 1097,
+  "updated_at": "2026-12-24T06:54:56+08:00",
+  "total_channels": 1178,
   "groups": {
-    "央视卫视": 966,
-    "香港频道": 66,
-    "少儿动画": 65
+    "央视卫视": 1045,
+    "香港频道": 65,
+    "少儿动画": 68
   },
   "sources_ok": 11,
   "sources_total": 11,
@@ -28,7 +28,7 @@
     {
       "url": "https://iptv.445569.xyz/live.m3u",
       "ok": true,
-      "parsed": 2193
+      "parsed": 1700
     },
     {
       "url": "http://wangziduoqing.com/yuan/zb.txt",
@@ -38,7 +38,7 @@
     {
       "url": "https://gh-proxy.org/https://github.com/yanghanhanyingshi/JYYS/blob/main/live_sources.m3u",
       "ok": true,
-      "parsed": 411
+      "parsed": 406
     },
     {
       "url": "https://raw.githubusercontent.com/wymstar/ttv/refs/heads/main/live.txt",
@@ -48,7 +48,7 @@
     {
       "url": "https://g.blfrp.cn/https://raw.githubusercontent.com/cyh92/live/refs/heads/main/source/migu.m3u",
       "ok": true,
-      "parsed": 277
+      "parsed": 272
     },
     {
       "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/index.m3u",
@@ -63,11 +63,11 @@
     {
       "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.txt",
       "ok": true,
-      "parsed": 333
+      "parsed": 314
     }
   ],
   "replaced": [],
-  "tested": 2023,
-  "alive": 1097,
-  "alive_rate": 0.5423
+  "tested": 2024,
+  "alive": 1178,
+  "alive_rate": 0.582
 }
