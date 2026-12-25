@@ -1,14 +1,14 @@
 {
   "ok": true,
-  "updated_at": "2026-12-25T13:39:45+08:00",
-  "total_channels": 1173,
+  "updated_at": "2026-12-25T21:35:42+08:00",
+  "total_channels": 908,
   "groups": {
-    "央视卫视": 1044,
-    "香港频道": 63,
-    "少儿动画": 66
+    "央视卫视": 797,
+    "香港频道": 56,
+    "少儿动画": 55
   },
   "sources_ok": 11,
-  "sources_total": 13,
+  "sources_total": 11,
   "sources": [
     {
       "url": "https://66-b41.pages.dev/live.m3u",
@@ -16,9 +16,9 @@
       "parsed": 63
     },
     {
-      "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u",
-      "ok": false,
-      "parsed": 0
+      "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv6/result.m3u",
+      "ok": true,
+      "parsed": 1169
     },
     {
       "url": "https://raw.githubusercontent.com/fafa002/yf2025/refs/heads/main/yiyifafa.txt",
@@ -28,7 +28,7 @@
     {
       "url": "https://iptv.445569.xyz/live.m3u",
       "ok": true,
-      "parsed": 2115
+      "parsed": 2073
     },
     {
       "url": "http://wangziduoqing.com/yuan/zb.txt",
@@ -38,12 +38,12 @@
     {
       "url": "https://gh-proxy.org/https://github.com/yanghanhanyingshi/JYYS/blob/main/live_sources.m3u",
       "ok": true,
-      "parsed": 400
+      "parsed": 403
     },
     {
-      "url": "https://raw.githubusercontent.com/wymstar/ttv/refs/heads/main/live.txt",
-      "ok": false,
-      "parsed": 0
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u",
+      "ok": true,
+      "parsed": 76
     },
     {
       "url": "https://g.blfrp.cn/https://raw.githubusercontent.com/cyh92/live/refs/heads/main/source/migu.m3u",
@@ -63,34 +63,11 @@
     {
       "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.txt",
       "ok": true,
-      "parsed": 332
-    },
-    {
-      "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv6/result.m3u",
-      "ok": true,
-      "parsed": 1169,
-      "replaced": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u"
-    },
-    {
-      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u",
-      "ok": true,
-      "parsed": 76,
-      "replaced": "https://raw.githubusercontent.com/wymstar/ttv/refs/heads/main/live.txt"
+      "parsed": 328
     }
   ],
-  "replaced": [
-    {
-      "dead": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u",
-      "added": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv6/result.m3u",
-      "parsed": 1169
-    },
-    {
-      "dead": "https://raw.githubusercontent.com/wymstar/ttv/refs/heads/main/live.txt",
-      "added": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u",
-      "parsed": 76
-    }
-  ],
-  "tested": 1840,
-  "alive": 1173,
-  "alive_rate": 0.6375
+  "replaced": [],
+  "tested": 1833,
+  "alive": 908,
+  "alive_rate": 0.4954
 }
