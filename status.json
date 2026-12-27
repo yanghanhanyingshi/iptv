@@ -1,14 +1,14 @@
 {
   "ok": true,
-  "updated_at": "2026-12-27T21:06:12+08:00",
-  "total_channels": 1079,
+  "updated_at": "2026-12-28T06:09:01+08:00",
+  "total_channels": 1099,
   "groups": {
-    "央视卫视": 962,
-    "香港频道": 61,
-    "少儿动画": 56
+    "央视卫视": 981,
+    "香港频道": 63,
+    "少儿动画": 55
   },
   "sources_ok": 11,
-  "sources_total": 12,
+  "sources_total": 11,
   "sources": [
     {
       "url": "https://66-b41.pages.dev/live.m3u",
@@ -26,9 +26,9 @@
       "parsed": 8440
     },
     {
-      "url": "https://iptv.445569.xyz/live.m3u",
-      "ok": false,
-      "parsed": 0
+      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/itv.m3u",
+      "ok": true,
+      "parsed": 189
     },
     {
       "url": "http://wangziduoqing.com/yuan/zb.txt",
@@ -38,7 +38,7 @@
     {
       "url": "https://gh-proxy.org/https://github.com/yanghanhanyingshi/JYYS/blob/main/live_sources.m3u",
       "ok": true,
-      "parsed": 375
+      "parsed": 397
     },
     {
       "url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
@@ -48,7 +48,7 @@
     {
       "url": "https://g.blfrp.cn/https://raw.githubusercontent.com/cyh92/live/refs/heads/main/source/migu.m3u",
       "ok": true,
-      "parsed": 274
+      "parsed": 272
     },
     {
       "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/index.m3u",
@@ -63,23 +63,11 @@
     {
       "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.txt",
       "ok": true,
-      "parsed": 301
-    },
-    {
-      "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/itv.m3u",
-      "ok": true,
-      "parsed": 189,
-      "replaced": "https://iptv.445569.xyz/live.m3u"
+      "parsed": 310
     }
   ],
-  "replaced": [
-    {
-      "dead": "https://iptv.445569.xyz/live.m3u",
-      "added": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/itv.m3u",
-      "parsed": 189
-    }
-  ],
-  "tested": 1903,
-  "alive": 1079,
-  "alive_rate": 0.567
+  "replaced": [],
+  "tested": 1910,
+  "alive": 1099,
+  "alive_rate": 0.5754
 }
