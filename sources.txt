@@ -1,5 +1,6 @@
 https://66-b41.pages.dev/live.m3u
 https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv6/result.m3u
+https://raw.githubusercontent.com/fafa002/yf2025/refs/heads/main/yiyifafa.txt
 https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV1_ALL.m3u8
 https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/itv.m3u
 http://wangziduoqing.com/yuan/zb.txt
