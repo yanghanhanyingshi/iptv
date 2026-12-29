@@ -1,13 +1,13 @@
 {
-  "ok": false,
-  "updated_at": "2026-12-29T09:48:11+08:00",
-  "total_channels": 481,
+  "ok": true,
+  "updated_at": "2026-12-29T10:29:59+08:00",
+  "total_channels": 1051,
   "groups": {
-    "央视卫视": 416,
-    "香港频道": 44,
-    "少儿动画": 21
+    "央视卫视": 936,
+    "香港频道": 64,
+    "少儿动画": 51
   },
-  "sources_ok": 11,
+  "sources_ok": 12,
   "sources_total": 12,
   "sources": [
     {
@@ -22,8 +22,13 @@
     },
     {
       "url": "https://raw.githubusercontent.com/fafa002/yf2025/refs/heads/main/yiyifafa.txt",
-      "ok": false,
-      "parsed": 0
+      "ok": true,
+      "parsed": 8440
+    },
+    {
+      "url": "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV1_ALL.m3u8",
+      "ok": true,
+      "parsed": 388
     },
     {
       "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/itv.m3u",
@@ -33,7 +38,7 @@
     {
       "url": "http://wangziduoqing.com/yuan/zb.txt",
       "ok": true,
-      "parsed": 1638
+      "parsed": 1641
     },
     {
       "url": "https://gh-proxy.org/https://github.com/yanghanhanyingshi/JYYS/blob/main/live_sources.m3u",
@@ -64,22 +69,10 @@
       "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.txt",
       "ok": true,
       "parsed": 343
-    },
-    {
-      "url": "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV1_ALL.m3u8",
-      "ok": true,
-      "parsed": 388,
-      "replaced": "https://raw.githubusercontent.com/fafa002/yf2025/refs/heads/main/yiyifafa.txt"
     }
   ],
-  "replaced": [
-    {
-      "dead": "https://raw.githubusercontent.com/fafa002/yf2025/refs/heads/main/yiyifafa.txt",
-      "added": "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV1_ALL.m3u8",
-      "parsed": 388
-    }
-  ],
-  "tested": 1067,
-  "alive": 481,
-  "alive_rate": 0.4508
+  "replaced": [],
+  "tested": 1958,
+  "alive": 1051,
+  "alive_rate": 0.5368
 }
