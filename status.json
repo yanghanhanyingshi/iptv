@@ -1,10 +1,10 @@
 {
   "ok": true,
-  "updated_at": "2026-12-30T07:29:10+08:00",
-  "total_channels": 1042,
+  "updated_at": "2026-12-30T13:59:44+08:00",
+  "total_channels": 1026,
   "groups": {
-    "央视卫视": 926,
-    "香港频道": 64,
+    "央视卫视": 909,
+    "香港频道": 65,
     "少儿动画": 52
   },
   "sources_ok": 12,
@@ -53,7 +53,7 @@
     {
       "url": "https://g.blfrp.cn/https://raw.githubusercontent.com/cyh92/live/refs/heads/main/source/migu.m3u",
       "ok": true,
-      "parsed": 275
+      "parsed": 273
     },
     {
       "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/index.m3u",
@@ -63,16 +63,16 @@
     {
       "url": "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/cn.m3u",
       "ok": true,
-      "parsed": 496
+      "parsed": 497
     },
     {
       "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.txt",
       "ok": true,
-      "parsed": 312
+      "parsed": 308
     }
   ],
   "replaced": [],
-  "tested": 1957,
-  "alive": 1042,
-  "alive_rate": 0.5324
+  "tested": 1952,
+  "alive": 1026,
+  "alive_rate": 0.5256
 }
