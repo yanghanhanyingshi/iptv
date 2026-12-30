@@ -13,16 +13,22 @@ headers = {
 # 采集源地址
 SOURCES = [
     "https://66-b41.pages.dev/live.m3u",
-    "https://wget.la/https://github.com/yanghanhanyingshi/JYYS/blob/main/live.txt",
+    "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv6/result.m3u",
     "https://raw.githubusercontent.com/fafa002/yf2025/refs/heads/main/yiyifafa.txt",
-    "https://iptv.445569.xyz/live.m3u",
+    "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV1_ALL.m3u8",
+    "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/itv.m3u",
     "http://wangziduoqing.com/yuan/zb.txt",
     "https://gh-proxy.org/https://github.com/yanghanhanyingshi/JYYS/blob/main/live_sources.m3u",
-    "https://raw.githubusercontent.com/wymstar/ttv/refs/heads/main/live.txt",
+    "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
     "https://g.blfrp.cn/https://raw.githubusercontent.com/cyh92/live/refs/heads/main/source/migu.m3u",
     "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/index.m3u",
+    "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/cn.m3u",
+    "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.txt",
+    "https://live.zbds.top/tv/iptv4.txt",
     "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
-    "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.txt"
+    "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/api/tv.png",
+    "https://www.iyouhun.com/tv/zb",
 ]
 
 def load_url_list(path, fallback):
@@ -323,15 +329,26 @@ def fetch_text(url):
 
         r = requests.get(url, headers=headers_v2, timeout=20, allow_redirects=True)
         r.raise_for_status()
-        
-        # 自动检测编码
-        r.encoding = r.apparent_encoding or 'utf-8'
-        
+
+        # 编码：服务器声明的 charset 优先；未声明先按 utf-8 严格解，
+        # 失败再退 gb18030 / apparent。原 apparent_encoding 会把 utf-8
+        # 中文猜成 Windows-1254 乱码，卫视/香港/少儿频道名全匹配不上。
+        if "charset" in r.headers.get("content-type", "").lower() and r.encoding:
+            text = r.content.decode(r.encoding, errors="replace")
+        else:
+            try:
+                text = r.content.decode("utf-8")
+            except UnicodeDecodeError:
+                try:
+                    text = r.content.decode("gb18030")
+                except UnicodeDecodeError:
+                    text = r.content.decode(r.apparent_encoding or "utf-8", errors="replace")
+
         # 检测源类型
-        source_type = detect_source_type(r.text)
+        source_type = detect_source_type(text)
         print(f"[{source_type.upper()}] 抓取成功: {url}")
-        
-        return r.text
+
+        return text
 
     except Exception as e:
         print(f"[SOURCE FAIL] {url} | {e}")

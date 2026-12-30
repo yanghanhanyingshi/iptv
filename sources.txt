@@ -10,3 +10,8 @@ https://g.blfrp.cn/https://raw.githubusercontent.com/cyh92/live/refs/heads/main/
 https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/index.m3u
 https://raw.githubusercontent.com/iptv-org/iptv/master/streams/cn.m3u
 https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.txt
+https://live.zbds.top/tv/iptv4.txt
+https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u
+https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u
+https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/api/tv.png
+https://www.iyouhun.com/tv/zb
