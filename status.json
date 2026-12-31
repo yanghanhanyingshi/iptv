@@ -1,14 +1,14 @@
 {
   "ok": true,
-  "updated_at": "2026-12-31T14:06:51+08:00",
-  "total_channels": 2248,
+  "updated_at": "2026-12-31T22:23:16+08:00",
+  "total_channels": 1429,
   "groups": {
-    "央视卫视": 2094,
-    "香港频道": 67,
-    "少儿动画": 87
+    "央视卫视": 1293,
+    "香港频道": 79,
+    "少儿动画": 57
   },
   "sources_ok": 17,
-  "sources_total": 17,
+  "sources_total": 18,
   "sources": [
     {
       "url": "https://66-b41.pages.dev/live.m3u",
@@ -43,7 +43,7 @@
     {
       "url": "https://gh-proxy.org/https://github.com/yanghanhanyingshi/JYYS/blob/main/live_sources.m3u",
       "ok": true,
-      "parsed": 385
+      "parsed": 379
     },
     {
       "url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
@@ -53,7 +53,7 @@
     {
       "url": "https://g.blfrp.cn/https://raw.githubusercontent.com/cyh92/live/refs/heads/main/source/migu.m3u",
       "ok": true,
-      "parsed": 275
+      "parsed": 274
     },
     {
       "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/index.m3u",
@@ -68,12 +68,12 @@
     {
       "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.txt",
       "ok": true,
-      "parsed": 317
+      "parsed": 299
     },
     {
       "url": "https://live.zbds.top/tv/iptv4.txt",
       "ok": true,
-      "parsed": 317
+      "parsed": 299
     },
     {
       "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
@@ -92,12 +92,24 @@
     },
     {
       "url": "https://www.iyouhun.com/tv/zb",
+      "ok": false,
+      "parsed": 0
+    },
+    {
+      "url": "https://raw.githubusercontent.com/wymstar/ttv/refs/heads/main/live.txt",
       "ok": true,
-      "parsed": 7052
+      "parsed": 1592,
+      "replaced": "https://www.iyouhun.com/tv/zb"
     }
   ],
-  "replaced": [],
-  "tested": 4959,
-  "alive": 2248,
-  "alive_rate": 0.4533
+  "replaced": [
+    {
+      "dead": "https://www.iyouhun.com/tv/zb",
+      "added": "https://raw.githubusercontent.com/wymstar/ttv/refs/heads/main/live.txt",
+      "parsed": 1592
+    }
+  ],
+  "tested": 2663,
+  "alive": 1429,
+  "alive_rate": 0.5366
 }

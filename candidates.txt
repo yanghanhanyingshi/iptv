@@ -1,3 +1,2 @@
-https://raw.githubusercontent.com/wymstar/ttv/refs/heads/main/live.txt
 https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv6.m3u
 https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/ipv6.m3u
