@@ -1,14 +1,14 @@
 {
   "ok": true,
-  "updated_at": "2026-12-31T22:23:16+08:00",
-  "total_channels": 1429,
+  "updated_at": "2027-01-01T07:29:33+08:00",
+  "total_channels": 1396,
   "groups": {
-    "央视卫视": 1293,
+    "央视卫视": 1255,
     "香港频道": 79,
-    "少儿动画": 57
+    "少儿动画": 62
   },
   "sources_ok": 17,
-  "sources_total": 18,
+  "sources_total": 17,
   "sources": [
     {
       "url": "https://66-b41.pages.dev/live.m3u",
@@ -43,7 +43,7 @@
     {
       "url": "https://gh-proxy.org/https://github.com/yanghanhanyingshi/JYYS/blob/main/live_sources.m3u",
       "ok": true,
-      "parsed": 379
+      "parsed": 394
     },
     {
       "url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
@@ -53,7 +53,7 @@
     {
       "url": "https://g.blfrp.cn/https://raw.githubusercontent.com/cyh92/live/refs/heads/main/source/migu.m3u",
       "ok": true,
-      "parsed": 274
+      "parsed": 479
     },
     {
       "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/index.m3u",
@@ -68,12 +68,12 @@
     {
       "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.txt",
       "ok": true,
-      "parsed": 299
+      "parsed": 309
     },
     {
       "url": "https://live.zbds.top/tv/iptv4.txt",
       "ok": true,
-      "parsed": 299
+      "parsed": 309
     },
     {
       "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
@@ -91,25 +91,13 @@
       "parsed": 1570
     },
     {
-      "url": "https://www.iyouhun.com/tv/zb",
-      "ok": false,
-      "parsed": 0
-    },
-    {
       "url": "https://raw.githubusercontent.com/wymstar/ttv/refs/heads/main/live.txt",
       "ok": true,
-      "parsed": 1592,
-      "replaced": "https://www.iyouhun.com/tv/zb"
-    }
-  ],
-  "replaced": [
-    {
-      "dead": "https://www.iyouhun.com/tv/zb",
-      "added": "https://raw.githubusercontent.com/wymstar/ttv/refs/heads/main/live.txt",
       "parsed": 1592
     }
   ],
-  "tested": 2663,
-  "alive": 1429,
-  "alive_rate": 0.5366
+  "replaced": [],
+  "tested": 2682,
+  "alive": 1396,
+  "alive_rate": 0.5205
 }
