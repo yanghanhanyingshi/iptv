@@ -1,9 +1,9 @@
 {
   "ok": true,
-  "updated_at": "2027-01-01T14:27:42+08:00",
-  "total_channels": 1395,
+  "updated_at": "2027-01-02T03:49:19+08:00",
+  "total_channels": 1492,
   "groups": {
-    "央视卫视": 1254,
+    "央视卫视": 1351,
     "香港频道": 78,
     "少儿动画": 63
   },
@@ -43,7 +43,7 @@
     {
       "url": "https://gh-proxy.org/https://github.com/yanghanhanyingshi/JYYS/blob/main/live_sources.m3u",
       "ok": true,
-      "parsed": 380
+      "parsed": 426
     },
     {
       "url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
@@ -53,7 +53,7 @@
     {
       "url": "https://g.blfrp.cn/https://raw.githubusercontent.com/cyh92/live/refs/heads/main/source/migu.m3u",
       "ok": true,
-      "parsed": 483
+      "parsed": 276
     },
     {
       "url": "https://raw.githubusercontent.com/fanmingming/live/main/tv/m3u/index.m3u",
@@ -68,12 +68,12 @@
     {
       "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.txt",
       "ok": true,
-      "parsed": 304
+      "parsed": 307
     },
     {
       "url": "https://live.zbds.top/tv/iptv4.txt",
       "ok": true,
-      "parsed": 304
+      "parsed": 307
     },
     {
       "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
@@ -97,7 +97,7 @@
     }
   ],
   "replaced": [],
-  "tested": 2678,
-  "alive": 1395,
-  "alive_rate": 0.5209
+  "tested": 2667,
+  "alive": 1492,
+  "alive_rate": 0.5594
 }
